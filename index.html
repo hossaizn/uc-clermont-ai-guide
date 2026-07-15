@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using AI to Learn IT, Not Skip It: a Learning Commons guide &amp; adoption plan</title>
+<meta name="description" content="A student-facing AI study guide for IT courses, plus a usage-tracking framework and 90-day adoption plan for a Learning Commons. A work sample by Zulqarnayan Hossain.">
+<style>
+  :root {
+    --paper: #f7f6f2;
+    --card: #ffffff;
+    --ink: #191919;
+    --body: #33322e;
+    --muted: #6a685f;
+    --line: #e3e1d8;
+    --brick: #a01a2e;
+    --brick-soft: #f3e4e6;
+    --green: #2f6b46;
+    --green-soft: #eef3ea;
+    --amber: #9a6a12;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 30px rgba(0,0,0,.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--body);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display { font-family: Georgia, "Times New Roman", serif; color: var(--ink); letter-spacing: -0.01em; }
+  a { color: var(--brick); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  .ribbon { background: var(--ink); color: #f2f1ec; font-size: 13px; }
+  .ribbon .wrap { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; padding-top: 10px; padding-bottom: 10px; }
+  .ribbon strong { color: #fff; }
+  .ribbon .tag { color: #bdb9ac; }
+
+  .hero { padding: 56px 0 30px; border-bottom: 1px solid var(--line); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: 700; color: var(--brick); margin-bottom: 14px; }
+  .hero h1 { font-size: 40px; line-height: 1.1; margin: 0 0 16px; }
+  .hero .lede { font-size: 19px; color: var(--body); max-width: 40em; }
+  .hero .thesis { margin-top: 22px; padding: 16px 20px; background: var(--brick-soft); border-left: 3px solid var(--brick); border-radius: 0 8px 8px 0; font-size: 16px; color: #4a2a2f; }
+  .meta-row { margin-top: 22px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+  .part-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--brick); }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  section h2 { font-size: 27px; margin: 6px 0 6px; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0 0 24px; max-width: 42em; }
+
+  .rule-box { background: var(--ink); color: #f4f2ec; border-radius: 12px; padding: 22px 24px; margin: 0 0 26px; }
+  .rule-box .r-k { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: #c9a2a9; font-weight: 700; }
+  .rule-box p { margin: 6px 0 0; font-size: 18px; font-family: Georgia, serif; line-height: 1.4; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 8px; }
+  .col { border-radius: 12px; padding: 16px 18px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--card); }
+  .col.skip { border-top: 3px solid var(--brick); }
+  .col.learn { border-top: 3px solid var(--green); }
+  .col .h { font-weight: 700; font-size: 14px; color: var(--ink); margin-bottom: 8px; }
+  .col.skip .h { color: var(--brick); }
+  .col.learn .h { color: var(--green); }
+  .col p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  .task { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .task h3 { font-size: 18px; margin: 0 0 4px; }
+  .task .why { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .prompt { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.5; background: #f4f3ee; border: 1px solid var(--line); border-left: 3px solid var(--green); border-radius: 8px; padding: 12px 14px; color: #2c2b27; }
+  .prompt .lbl { display: block; font-family: -apple-system, sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--green); margin-bottom: 6px; }
+
+  ul.clean { margin: 0; padding-left: 18px; }
+  ul.clean li { font-size: 15px; margin-bottom: 7px; }
+
+  .redlines { background: var(--brick-soft); border: 1px solid #eccdd2; border-radius: 12px; padding: 18px 22px; }
+  .redlines h3 { color: var(--brick); font-size: 17px; margin: 0 0 8px; }
+  .redlines li { color: #4a2a2f; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+  .mcard .h { font-weight: 700; color: var(--ink); font-size: 15px; margin-bottom: 6px; }
+  .mcard p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  .phase { display: grid; grid-template-columns: 92px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .phase:first-child { border-top: none; }
+  .phase .when { font-family: Georgia, serif; font-size: 20px; color: var(--brick); font-weight: 700; }
+  .phase .what h3 { margin: 0 0 8px; font-size: 17px; }
+  .phase ul { margin: 0; padding-left: 18px; }
+  .phase li { margin-bottom: 5px; font-size: 15px; }
+
+  .close p { font-size: 16px; max-width: 42em; }
+  .signature { margin-top: 20px; font-family: Georgia, serif; font-size: 18px; color: var(--ink); }
+
+  footer { padding: 30px 0 50px; font-size: 13px; color: var(--muted); }
+  footer .disclaimer { border-top: 1px solid var(--line); padding-top: 18px; }
+
+  @media (max-width: 620px) {
+    .hero h1 { font-size: 30px; }
+    .compare, .grid2 { grid-template-columns: 1fr; }
+    .phase { grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  @page { size: letter portrait; margin: 0.5in 0.55in; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fff; }
+    .ribbon .wrap, .wrap { padding-left: 0; padding-right: 0; }
+    .hero { padding: 8px 0 22px; }
+    .hero h1 { font-size: 27px; }
+    .hero .lede { font-size: 15px; }
+    section { padding: 22px 0; }
+    .task, .col, .mcard, .phase, .rule-box, .redlines, .close, footer { break-inside: avoid; page-break-inside: avoid; }
+    section h2, .task h3, .phase .what h3 { break-after: avoid; page-break-after: avoid; }
+    a { color: var(--brick); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="ribbon">
+    <div class="wrap">
+      <span><strong>Independent work sample.</strong> <span class="tag">Not affiliated with or endorsed by the University of Cincinnati.</span></span>
+      <span class="tag">Prepared by Zulqarnayan Hossain for the Program Coordinator, Technology + AI role</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">A Learning Commons AI Guide &amp; 90-Day Adoption Plan</div>
+      <h1>Using AI to learn IT, not to skip it.</h1>
+      <p class="lede">Students in IT courses are already using ChatGPT and Copilot. The question a Learning Commons can answer is whether they are using these tools to understand the material or to get around it. This is two things: a short guide I would put in front of students, and a plan for how I would track its use and grow it.</p>
+      <div class="thesis"><strong>The idea:</strong> a tutor cannot sit with every student at 1 a.m. before an exam. A good AI guide can, if it is built to push students toward learning instead of hand them answers.</div>
+      <div class="meta-row">
+        <span>Audience: UC Clermont Learning Commons</span>
+        <span>Two parts: the student guide, and the coordinator's plan</span>
+        <span>July 15, 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="part-label">Part 1 &middot; The student guide</div>
+      <h2>The one rule</h2>
+      <div class="rule-box">
+        <div class="r-k">If you remember nothing else</div>
+        <p>Use AI to understand what you will have to do again without it. If you could not reproduce it on an exam or on the job, you did not learn it, you borrowed it.</p>
+      </div>
+      <p class="sub">Everything below is a way to stay on the right side of that line. The difference is rarely the tool. It is the prompt.</p>
+
+      <div class="compare">
+        <div class="col skip">
+          <div class="h">Skipping the learning</div>
+          <p>"Here is my assignment, write the code." You submit something that works and cannot explain a line of it. The exam is where this comes due.</p>
+        </div>
+        <div class="col learn">
+          <div class="h">Learning with it</div>
+          <p>"Here is my code and the error. Do not fix it. Tell me what the error means and which line to look at, then let me try." You keep the struggle that builds the skill.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How to use AI in an IT course, by task</h2>
+      <p class="sub">Copy these, change the details, and notice the pattern: you ask the tool to coach you, not to do the work.</p>
+
+      <div class="task">
+        <h3>Debugging an error</h3>
+        <p class="why">You want to learn to read errors, which is half the job. Do not let the tool rob you of the rep.</p>
+        <div class="prompt"><span class="lbl">Prompt</span>I'm getting this error: [paste error]. Here is my code: [paste]. Do not rewrite it. Explain in plain terms what the error means, point me to the line that is likely causing it, and ask me one question that helps me find the fix myself.</div>
+      </div>
+
+      <div class="task">
+        <h3>Understanding a concept</h3>
+        <p class="why">Get the idea in your own head, then prove you have it.</p>
+        <div class="prompt"><span class="lbl">Prompt</span>Explain [recursion / normalization / subnetting] to me like I am new to it. Use one small example. Then give me a short question to check whether I actually understood, and wait for my answer before telling me if I'm right.</div>
+      </div>
+
+      <div class="task">
+        <h3>Studying for an exam</h3>
+        <p class="why">Active recall beats rereading. Turn the tool into a quizmaster.</p>
+        <div class="prompt"><span class="lbl">Prompt</span>Quiz me on [topic] one question at a time, from easier to harder. After each answer I give, tell me if I'm right and why, then ask the next question. Do not show me all the answers up front.</div>
+      </div>
+
+      <div class="task">
+        <h3>Learning a new language or tool</h3>
+        <p class="why">Anchor the new thing to what you already know.</p>
+        <div class="prompt"><span class="lbl">Prompt</span>I already know Python. I'm learning SQL. Show me the five most important ways SQL thinks differently, and for each one give me a tiny exercise to try. Check my answers as I go.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>The red lines</h2>
+      <div class="redlines">
+        <h3>Where "using AI" becomes an integrity problem</h3>
+        <ul class="clean">
+          <li>Submitting AI-generated work as your own when the assignment does not allow it.</li>
+          <li>Using AI on a quiz, exam, or assignment that says no AI. When in doubt, ask the professor first.</li>
+          <li>Leaning on it so hard that you cannot do the thing yourself. That gap shows up fast in a proctored setting and on the job.</li>
+        </ul>
+        <p style="margin:12px 0 0;font-size:14px;color:#4a2a2f;">The safe test: if you would be uncomfortable telling your professor exactly how you used it, do not use it that way. UC's academic integrity policy is the final word, and this guide would link to it directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="part-label">Part 2 &middot; The coordinator's plan</div>
+      <h2>How I would run and grow this</h2>
+      <p class="sub">A guide is only worth building if students find it, use it, and it measurably helps. Here is how I would make that happen and prove it.</p>
+
+      <div class="grid2">
+        <div class="mcard">
+          <div class="h">Make it a living resource</div>
+          <p>Host it as a short asynchronous resource inside the LMS, next to the courses it serves, and update it as the tools change. A guide that is stale on the model names loses students' trust.</p>
+        </div>
+        <div class="mcard">
+          <div class="h">Track whether it is used</div>
+          <p>LMS page analytics, a link tracked from tutoring pages, and a tag in the scheduling system when a tutor references it in a session. Three cheap signals that together show real reach.</p>
+        </div>
+        <div class="mcard">
+          <div class="h">Assess whether it helps</div>
+          <p>A two-question pulse survey on the page: did this help you understand, not just finish, and how confident do you feel now. Compare against tutoring outcomes over the term.</p>
+        </div>
+        <div class="mcard">
+          <div class="h">Grow adoption</div>
+          <p>Partner with IT faculty to link it in syllabi, train peer tutors to use it in sessions, and push it at the moments students need it most, the week before midterms and finals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>My first 90 days</h2>
+      <p class="sub">From listening, to piloting, to showing results.</p>
+
+      <div class="phase">
+        <div class="when">0&ndash;30</div>
+        <div class="what">
+          <h3>Listen and baseline</h3>
+          <ul>
+            <li>Meet the Learning Commons team and IT faculty to learn what students actually struggle with and what already exists.</li>
+            <li>Review current tutoring usage and scheduling data to find the courses and moments with the most demand.</li>
+            <li>Pilot this guide with one or two IT courses and a few peer tutors for early feedback.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="when">31&ndash;60</div>
+        <div class="what">
+          <h3>Build and integrate</h3>
+          <ul>
+            <li>Add course-specific prompt sets and fold the guide into peer-tutor training and a short student workshop.</li>
+            <li>Stand up the usage tracking and the two-question pulse survey.</li>
+            <li>Work with faculty to link the guide from syllabi and course pages in the LMS.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="when">61&ndash;90</div>
+        <div class="what">
+          <h3>Measure and expand</h3>
+          <ul>
+            <li>Report the first results to the team: who used it, and whether it helped students understand rather than just finish.</li>
+            <li>Expand to more courses based on where demand and impact are highest.</li>
+            <li>Set the next term's plan for growing AI and tutoring support across the Learning Commons.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <h2>Why I built this</h2>
+      <p>In the summer of 2025 I was a student researcher at UC Clermont, studying generative AI and its impact on society under Dr. Seth Powless. The conclusion that stayed with me is that these tools are neither the disaster nor the miracle people claim. What they become depends on whether anyone teaches students to use them well. A Learning Commons is exactly the right place to do that, and this is how I would start.</p>
+      <div class="signature">Zulqarnayan Hossain</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="disclaimer">
+        Independent work sample by Zulqarnayan Hossain, prepared as part of an application for the Program Coordinator, Technology + AI role at the UC Clermont College Learning Commons. Not affiliated with, authorized by, or endorsed by the University of Cincinnati. The sample guide is illustrative; any live version would follow UC academic integrity policy and Learning Commons standards.<br><br>
+        <a href="mailto:hossainzulqarnayan@gmail.com">hossainzulqarnayan@gmail.com</a> &nbsp;&middot;&nbsp;
+        <a href="https://www.linkedin.com/in/zulqarnayan-hossain/">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
